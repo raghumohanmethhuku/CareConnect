@@ -1,4 +1,4 @@
-import axiosInstance from "./axiosinstance.js";
+import axiosInstance from "./axiosInstance.js";
 
 const sendSOSService = async (sosData) => {
     const response = await axiosInstance.post(
