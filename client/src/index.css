@@ -1,0 +1,25 @@
+
+@import "tailwindcss";
+.hospital-scroll::-webkit-scrollbar{
+    width:8px;
+}
+
+.hospital-scroll::-webkit-scrollbar-track{
+
+    background:#f1f5f9;
+
+    border-radius:20px;
+
+}
+.hospital-scroll::-webkit-scrollbar-thumb{
+
+    background:#3b82f6;
+
+    border-radius:20px;
+
+}
+.hospital-scroll::-webkit-scrollbar-thumb:hover{
+
+    background:#2563eb;
+
+}
