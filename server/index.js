@@ -9,7 +9,7 @@ console.log(
     "Gemini key loaded:",
     process.env.GEMINI_API_KEY ? "YES" : "NO"
 );
-
+const hospitalRouter = require("./routes/hospitalRouter");
 const homeRouter = require('./routes/homeRouters');
 const authRouter = require('./routes/authRouter.js');
 const sosRouter = require("./routes/sosRouter");
@@ -30,7 +30,8 @@ app.use('/home', homeRouter);
 app.use('/auth', authRouter);
 app.use('/sos', sosRouter);
 app.use('/emergency-contacts', emergencyContactRouter);
-app.use("/ai-health-assistant", aiRouter);      // NEW
+app.use("/ai-health-assistant", aiRouter);  
+app.use("/hospitals", hospitalRouter);    // NEW
 
 connectDB();
 

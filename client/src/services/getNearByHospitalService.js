@@ -1,28 +1,12 @@
-import axios from "axios";
+import axiosInstance from "./axiosInstance";
 
-const getNearbyHospitals = async (latitude, longitude) => {
+export const getNearbyHospitals = async (latitude, longitude) => {
+    const response = await axiosInstance.get("/hospitals/nearby", {
+        params: {
+            latitude,
+            longitude,
+        },
+    });
 
-    const query = `
-[out:json];
-
-node
-["amenity"="hospital"]
-(around:5000,${latitude},${longitude});
-
-out;
-`;
-
-    const response = await axios.post(
-        "https://overpass-api.de/api/interpreter",
-        query,
-        {
-            headers: {
-                "Content-Type": "text/plain"
-            }
-        }
-    );
-
-    return response.data.elements;
+    return response.data;
 };
-
-export default getNearbyHospitals;

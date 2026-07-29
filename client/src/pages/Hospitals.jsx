@@ -7,7 +7,7 @@ import EmptyState from "../components/EmptyState";
 import HospitalCard from "../components/HospitalCard";
 
 import getCurrentLocation from "../utils/getCurrentLocation";
-import getNearbyHospitals from "../services/getNearByHospitalService";
+import { getNearbyHospitals } from "../services/getNearByHospitalService";
 import calculateDistance from "../utils/calculateDistance";
 
 function Hospitals() {
